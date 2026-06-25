@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // Block public access to registration
+    window.location.href = 'login.html';
+  </script>
+</head>
+<body>
+  <p>Redirecting…</p>
+</body>
+</html>
+<!--Disabled register page for now-->
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container" style="max-width:400px;">
+    <h2>Sign Up</h2>
+    <form id="registerForm">
+      <label>Email
+        <input type="email" id="regEmail" required>
+      </label>
+      <span id="regEmailError" class="error"></span>
+      <label>Password
+        <input type="password" id="regPassword" required minlength="6">
+      </label>
+      <span id="regPasswordError" class="error"></span>
+      <label>Confirm Password
+        <input type="password" id="regConfirmPassword" required minlength="6">
+      </label>
+      <span id="regConfirmPasswordError" class="error"></span>
+      <button type="submit" class="primary" style="margin-top:0.5rem;">Sign Up</button>
+    </form>
+    <p style="margin-top:1rem;">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module">
+    import { registerUser, redirectIfLoggedIn } from './js/auth.js';
+    redirectIfLoggedIn();
+    const form = document.getElementById('registerForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirmPassword').value;
+      if (password !== confirm) {
+        document.getElementById('regConfirmPasswordError').textContent = 'Passwords do not match';
+        return;
+      }
+      registerUser(email, password);
+    });
+  </script>
+</body>
+</html>-->

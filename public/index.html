@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Monitor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+  <div class="nav-left">
+    <div class="brand-mark">HM</div>
+    <div class="brand-text">
+      <span class="brand-title">Heart Monitor</span>
+      <span class="brand-subtitle">Live Heart Dashboard</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Dashboard</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="contact.html">Contacts</a></li>
+  </ul>
+  <button id="logoutBtn" class="danger">Logout</button>
+</nav>
+
+  <main class="container">
+    <div id="alertBanner" class="alert hidden"></div>
+    <div class="cards">
+      <div class="card current">
+        <h2>Current BPM</h2>
+        <p id="currentBpm">--</p>
+      </div>
+      <div class="card stats">
+        <h3>Average</h3>
+        <p id="avgBpm">--</p>
+      </div>
+      <div class="card stats">
+        <h3>Min</h3>
+        <p id="minBpm">--</p>
+      </div>
+      <div class="card stats">
+        <h3>Max</h3>
+        <p id="maxBpm">--</p>
+      </div>
+    </div>
+    <section class="card chart-card">
+      <h3>Last 60 Readings</h3>
+      <canvas id="heartChart"></canvas>
+    </section>
+  </main>
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

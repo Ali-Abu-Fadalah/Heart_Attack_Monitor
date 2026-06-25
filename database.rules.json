@@ -1,0 +1,54 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid",
+        ".write": "$uid === auth.uid"
+      }
+    },
+
+    "deviceKeys": {
+      ".read": false,
+      ".write": false
+    },
+
+    "deviceData": {
+      "esp32_01": {
+
+        "heartData": {
+          ".read": "auth != null",
+          "$id": {
+            ".write": "(!newData.exists() && auth != null) || (newData.child('bpm').isNumber() && newData.child('timestamp').isNumber() && newData.child('isRandom').isBoolean() && ((auth != null && newData.child('isRandom').val() === true) || (auth == null && newData.child('key').val() === root.child('deviceKeys/esp32_01').val() && newData.child('isRandom').val() === false)))",
+            ".validate": "(!newData.exists()) || (newData.child('bpm').isNumber() && newData.child('timestamp').isNumber() && newData.child('isRandom').isBoolean())"
+          }
+        },
+
+        "smsTemplate": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+
+        "emergencyPhone": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.isString() && newData.val().matches(/^\\+[1-9]\\d{7,14}$/)"
+        },
+
+        "emergencyContactId": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.isString() || newData.val() === null"
+        },
+
+        "contacts": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          "$cid": {
+            ".validate": "newData.hasChildren(['name','phone','email','createdAt']) && newData.child('name').isString() && newData.child('phone').isString() && newData.child('email').isString() && newData.child('createdAt').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}

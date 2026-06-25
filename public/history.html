@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Rate History</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.30/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="brand-mark">HM</div>
+      <div class="brand-text">
+        <span class="brand-title">Heart Monitor</span>
+        <span class="brand-subtitle">Live Heart Dashboard</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="history.html" class="active">History</a></li>
+      <li><a href="contact.html">Contacts</a></li>
+    </ul>
+    <button id="logoutBtn" class="danger">Logout</button>
+  </nav>
+
+  <main class="container">
+    <div class="actions">
+      <button id="insertRandomBtn" class="secondary">Insert Random Data</button>
+      <button id="deleteSelectedBtn" class="danger" disabled>Delete Selected</button>
+      <button id="exportCsvBtn" class="primary">Export CSV</button>
+      <button id="exportPdfBtn" class="primary">Export PDF</button>
+    </div>
+
+    <!-- wrapper so the table can scroll on mobile -->
+    <div class="table-container">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>Date &amp; Time</th>
+            <th>BPM</th>
+            <th>Status</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/history.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Contacts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="brand-mark">HM</div>
+      <div class="brand-text">
+        <span class="brand-title">Heart Monitor</span>
+        <span class="brand-subtitle">Live Heart Dashboard</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="contact.html" class="active">Contacts</a></li>
+    </ul>
+    <button id="logoutBtn" class="danger">Logout</button>
+  </nav>
+
+  <main class="container">
+    <div class="contact-grid">
+      <div class="card add-contact-card">
+        <h2>Add Contact</h2>
+        <form id="contactForm">
+          <div class="form-field">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" required>
+            <span id="nameError" class="error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contactPhone">Phone (format: +9627XXXXXXX)</label>
+            <input type="tel" id="contactPhone" placeholder="+9627XXXXXXXX" required>
+            <span id="phoneError" class="error"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" required>
+            <span id="emailError" class="error"></span>
+          </div>
+
+          <button type="submit" class="primary">Add Contact</button>
+          <div id="contactSaveMsg" style="margin-top:10px;"></div>
+
+          <small style="opacity:.8;display:block;margin-top:10px;">
+            Twilio trial: the emergency SMS phone must be verified in Twilio.
+          </small>
+        </form>
+      </div>
+
+      <div class="card list-contact-card">
+        <h2>Your Contacts</h2>
+        <div id="contactsContainer" class="contacts-container"></div>
+      </div>
+    </div>
+
+    <div class="card template-card">
+      <h2>Emergency Message Template</h2>
+      <textarea id="messageTemplate" rows="4"
+        placeholder="ALERT! BPM={bpm} Status={status} Time={time} Device={deviceId}"></textarea>
+      <button id="saveTemplateBtn" class="primary template-save-btn">Save Template</button>
+      <div id="templateSaveMsg" style="margin-top:10px;"></div>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>
